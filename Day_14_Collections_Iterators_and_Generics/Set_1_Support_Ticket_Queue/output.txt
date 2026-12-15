@@ -1,0 +1,155 @@
+
+==============================================================================
+TEST DATA - 30 tickets (also in tickets.csv)
+==============================================================================
+#101 P3 High     12-Oct 09:05  asha    Network   open     Cannot log in to VPN
+#102 P2 Medium   12-Oct 09:20  ravi    Hardware  open     Laptop battery drains fast
+#103 P2 Medium   12-Oct 09:45  meena   Email     RESOLVED Email not syncing on phone
+#104 P1 Low      12-Oct 10:00  karthik Hardware  open     Printer on floor 3 offline
+#105 P3 High     12-Oct 10:10  asha    Network   open     cannot log in to vpn
+#106 P4 Critical 12-Oct 10:15  divya   Facility  open     Server room AC alarm
+#107 P3 High     12-Oct 10:30  suresh  Software  RESOLVED Software licence expired
+#108 P2 Medium   12-Oct 10:35  nila    Access    RESOLVED Password reset request
+#109 P2 Medium   12-Oct 10:50  ravi    Hardware  open     Laptop battery drains  fast
+#110 P3 High     12-Oct 11:00  farah   Access    open     Cannot open shared drive
+#111 P1 Low      12-Oct 11:05  meena   Software  open     Teams audio crackling
+#112 P4 Critical 12-Oct 11:10  arjun   Software  open     Production DB timeout
+#113 P2 Medium   12-Oct 11:20  divya   Hardware  RESOLVED New joiner laptop setup
+#114 P1 Low      12-Oct 11:40  karthik Hardware  open     Printer on floor 3 offline
+#115 P1 Low      12-Oct 12:00  asha    Hardware  open     Request second monitor
+#116 P3 High     12-Oct 12:05  suresh  Network   open     VPN drops every 10 minutes
+#117 P2 Medium   12-Oct 12:15  nila    Network   open     Wi-Fi weak in meeting room 2
+#118 P4 Critical 12-Oct 12:20  arjun   Software  open     Production DB timeout
+#119 P4 Critical 12-Oct 12:30  ravi    Email     RESOLVED Phishing email reported
+#120 P3 High     12-Oct 12:45  farah   Access    open     Cannot open shared drive
+#121 P2 Medium   12-Oct 13:00  meena   Software  open     Excel keeps crashing
+#122 P3 High     12-Oct 13:10  divya   Facility  open     Badge reader not working
+#123 P1 Low      12-Oct 13:20  karthik Hardware  RESOLVED Mouse double-click issue
+#124 P2 Medium   12-Oct 13:35  nila    Email     open     Shared mailbox access
+#125 P4 Critical 12-Oct 13:40  asha    Hardware  open     Blue screen on startup
+#126 P3 High     12-Oct 14:00  suresh  Software  open     Backup job failed
+#127 P1 Low      12-Oct 14:10  arjun   Software  RESOLVED Install Python 3.12
+#128 P2 Medium   12-Oct 14:15  farah   Email     open     Calendar invites missing
+#129 P3 High     12-Oct 14:20  ravi    Software  open     Backup job failed
+#130 P1 Low      12-Oct 14:30  meena   Software  open     Teams audio crackling
+
+==============================================================================
+TASK 1 - Remove duplicates (same user + summary), keep earliest
+==============================================================================
+Before: 30   After: 24   Removed: 6
+Removed duplicates:
+   #105 P3 High     12-Oct 10:10  asha    Network   open     cannot log in to vpn
+   #109 P2 Medium   12-Oct 10:50  ravi    Hardware  open     Laptop battery drains  fast
+   #114 P1 Low      12-Oct 11:40  karthik Hardware  open     Printer on floor 3 offline
+   #118 P4 Critical 12-Oct 12:20  arjun   Software  open     Production DB timeout
+   #120 P3 High     12-Oct 12:45  farah   Access    open     Cannot open shared drive
+   #130 P1 Low      12-Oct 14:30  meena   Software  open     Teams audio crackling
+(#129 'Backup job failed' by ravi is kept: same summary as #126 but a different user.)
+
+==============================================================================
+TASK 2 - Sort: priority desc, created asc, number asc
+==============================================================================
+key-function result == attrgetter result: True
+   #106 P4 Critical 12-Oct 10:15  divya   Facility  open     Server room AC alarm
+   #112 P4 Critical 12-Oct 11:10  arjun   Software  open     Production DB timeout
+   #119 P4 Critical 12-Oct 12:30  ravi    Email     RESOLVED Phishing email reported
+   #125 P4 Critical 12-Oct 13:40  asha    Hardware  open     Blue screen on startup
+   #101 P3 High     12-Oct 09:05  asha    Network   open     Cannot log in to VPN
+   #107 P3 High     12-Oct 10:30  suresh  Software  RESOLVED Software licence expired
+   #110 P3 High     12-Oct 11:00  farah   Access    open     Cannot open shared drive
+   #116 P3 High     12-Oct 12:05  suresh  Network   open     VPN drops every 10 minutes
+   #122 P3 High     12-Oct 13:10  divya   Facility  open     Badge reader not working
+   #126 P3 High     12-Oct 14:00  suresh  Software  open     Backup job failed
+   #129 P3 High     12-Oct 14:20  ravi    Software  open     Backup job failed
+   #102 P2 Medium   12-Oct 09:20  ravi    Hardware  open     Laptop battery drains fast
+   #103 P2 Medium   12-Oct 09:45  meena   Email     RESOLVED Email not syncing on phone
+   #108 P2 Medium   12-Oct 10:35  nila    Access    RESOLVED Password reset request
+   #113 P2 Medium   12-Oct 11:20  divya   Hardware  RESOLVED New joiner laptop setup
+   #117 P2 Medium   12-Oct 12:15  nila    Network   open     Wi-Fi weak in meeting room 2
+   #121 P2 Medium   12-Oct 13:00  meena   Software  open     Excel keeps crashing
+   #124 P2 Medium   12-Oct 13:35  nila    Email     open     Shared mailbox access
+   #128 P2 Medium   12-Oct 14:15  farah   Email     open     Calendar invites missing
+   #104 P1 Low      12-Oct 10:00  karthik Hardware  open     Printer on floor 3 offline
+   #111 P1 Low      12-Oct 11:05  meena   Software  open     Teams audio crackling
+   #115 P1 Low      12-Oct 12:00  asha    Hardware  open     Request second monitor
+   #123 P1 Low      12-Oct 13:20  karthik Hardware  RESOLVED Mouse double-click issue
+   #127 P1 Low      12-Oct 14:10  arjun   Software  RESOLVED Install Python 3.12
+
+==============================================================================
+TASK 3 - heapq work queue (highest priority first, ties handled)
+==============================================================================
+Queue size: 17 open tickets (7 resolved ones excluded).  Serving order:
+  serve #106 P4 10:15 Server room AC alarm
+  serve #112 P4 11:10 Production DB timeout
+  serve #125 P4 13:40 Blue screen on startup
+  serve #101 P3 09:05 Cannot log in to VPN
+  serve #110 P3 11:00 Cannot open shared drive
+  serve #116 P3 12:05 VPN drops every 10 minutes
+  serve #122 P3 13:10 Badge reader not working
+  serve #126 P3 14:00 Backup job failed
+  serve #129 P3 14:20 Backup job failed
+  serve #102 P2 09:20 Laptop battery drains fast
+  serve #117 P2 12:15 Wi-Fi weak in meeting room 2
+  serve #121 P2 13:00 Excel keeps crashing
+  serve #124 P2 13:35 Shared mailbox access
+  serve #128 P2 14:15 Calendar invites missing
+  serve #104 P1 10:00 Printer on floor 3 offline
+  serve #111 P1 11:05 Teams audio crackling
+  serve #115 P1 12:00 Request second monitor
+Heap order identical to the sorted order of open tickets: True
+Tie demo (same priority and time) -> first served: #901 (lower number wins)
+
+==============================================================================
+TASK 4 - Counter and defaultdict reports
+==============================================================================
+Tickets per category (Counter):
+  Software  7
+  Hardware  6
+  Email     4
+  Network   3
+  Facility  2
+  Access    2
+
+Tickets per user (defaultdict(list)):
+  asha    3  [101, 115, 125]
+  divya   3  [106, 113, 122]
+  meena   3  [103, 111, 121]
+  nila    3  [108, 117, 124]
+  ravi    3  [102, 119, 129]
+  suresh  3  [107, 116, 126]
+  arjun   2  [112, 127]
+  farah   2  [110, 128]
+  karthik 2  [104, 123]
+
+Category -> user counts (defaultdict(Counter)):
+  Access    {'nila': 1, 'farah': 1}
+  Email     {'meena': 1, 'ravi': 1, 'nila': 1, 'farah': 1}
+  Facility  {'divya': 2}
+  Hardware  {'ravi': 1, 'karthik': 2, 'divya': 1, 'asha': 2}
+  Network   {'asha': 1, 'suresh': 1, 'nila': 1}
+  Software  {'suresh': 2, 'meena': 2, 'arjun': 2, 'ravi': 1}
+
+==============================================================================
+TASK 5 - Custom iterator: only unresolved tickets
+==============================================================================
+Unresolved tickets (via for-loop):
+   #106 P4 Critical 12-Oct 10:15  divya   Facility  open     Server room AC alarm
+   #112 P4 Critical 12-Oct 11:10  arjun   Software  open     Production DB timeout
+   #125 P4 Critical 12-Oct 13:40  asha    Hardware  open     Blue screen on startup
+   #101 P3 High     12-Oct 09:05  asha    Network   open     Cannot log in to VPN
+   #110 P3 High     12-Oct 11:00  farah   Access    open     Cannot open shared drive
+   #116 P3 High     12-Oct 12:05  suresh  Network   open     VPN drops every 10 minutes
+   #122 P3 High     12-Oct 13:10  divya   Facility  open     Badge reader not working
+   #126 P3 High     12-Oct 14:00  suresh  Software  open     Backup job failed
+   #129 P3 High     12-Oct 14:20  ravi    Software  open     Backup job failed
+   #102 P2 Medium   12-Oct 09:20  ravi    Hardware  open     Laptop battery drains fast
+   #117 P2 Medium   12-Oct 12:15  nila    Network   open     Wi-Fi weak in meeting room 2
+   #121 P2 Medium   12-Oct 13:00  meena   Software  open     Excel keeps crashing
+   #124 P2 Medium   12-Oct 13:35  nila    Email     open     Shared mailbox access
+   #128 P2 Medium   12-Oct 14:15  farah   Email     open     Calendar invites missing
+   #104 P1 Low      12-Oct 10:00  karthik Hardware  open     Printer on floor 3 offline
+   #111 P1 Low      12-Oct 11:05  meena   Software  open     Teams audio crackling
+   #115 P1 Low      12-Oct 12:00  asha    Hardware  open     Request second monitor
+Count: 17; resolved skipped: 7
+Manual next(): 106 112 ...
+Can be iterated again (fresh iterator each time): True

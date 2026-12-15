@@ -1,0 +1,94 @@
+
+========================================================================
+SAMPLE DATA - 18 registrations
+========================================================================
+   Asha     PY101   score=88  senior=3y reg=09:00 | done: BASICS,ORIENT
+   Ravi     PY101   score=76  senior=5y reg=09:05 | done: BASICS,ORIENT,SQL
+   Meena    PY101   score=91  senior=1y reg=09:10 | done: BASICS,ORIENT
+   Karthik  PY101   score=67  senior=5y reg=09:15 | done: BASICS,ORIENT
+   Divya    PY101   score=82  senior=2y reg=09:20 | done: BASICS,ORIENT
+   Asha     PY101   score=88  senior=3y reg=09:25 | done: BASICS,ORIENT
+   Suresh   PY101   score=73  senior=4y reg=09:30 | done: ORIENT
+   Nila     PY101   score=95  senior=5y reg=09:35 | done: BASICS,ORIENT
+   Farah    PY101   score=79  senior=3y reg=09:40 | done: BASICS,ORIENT
+   Ravi     PY101   score=76  senior=5y reg=09:45 | done: BASICS,ORIENT,SQL
+   Arjun    SQL201  score=85  senior=2y reg=09:50 | done: BASICS,ORIENT
+   Asha     SQL201  score=88  senior=3y reg=09:55 | done: BASICS,ORIENT
+   Divya    SQL201  score=82  senior=2y reg=10:00 | done: BASICS,ORIENT
+   Meena    SQL201  score=91  senior=1y reg=10:05 | done: BASICS,ORIENT
+   Karthik  SQL201  score=67  senior=5y reg=10:10 | done: BASICS,ORIENT
+   Nila     SQL201  score=95  senior=5y reg=10:15 | done: BASICS,ORIENT
+   Arjun    SQL201  score=85  senior=2y reg=10:20 | done: BASICS,ORIENT
+   Imran    SQL201  score=70  senior=4y reg=10:25 | done: -
+
+========================================================================
+TASK 2 - Remove duplicate registrations (set)
+========================================================================
+Registrations received: 18 | unique: 15 | duplicates removed: 3
+
+========================================================================
+TASK 5 - frozenset prerequisites + set operations
+========================================================================
+Mandatory prerequisites: ['BASICS', 'ORIENT'] | type: frozenset
+Try to modify it -> AttributeError: 'frozenset' object has no attribute 'add'
+  NOT ELIGIBLE: Suresh  PY101   completed=['ORIENT'] missing=['BASICS']
+  NOT ELIGIBLE: Imran   SQL201  completed=[] missing=['BASICS', 'ORIENT']
+Eligible: 13 of 15
+Example: BASICS in ORIENT|BASICS?  True | prereqs & {'ORIENT','SQL'} = ['ORIENT']
+
+========================================================================
+TASK 1 - heapq waitlist (senior first, then earlier registration)
+========================================================================
+
+PY101 (4 seats)
+  ENROLLED:
+     Ravi     PY101   score=76  senior=5y reg=09:05
+     Karthik  PY101   score=67  senior=5y reg=09:15
+     Nila     PY101   score=95  senior=5y reg=09:35
+     Asha     PY101   score=88  senior=3y reg=09:00
+  WAITLIST (promotion order):
+    1. Farah    PY101   score=79  senior=3y reg=09:40
+    2. Divya    PY101   score=82  senior=2y reg=09:20
+    3. Meena    PY101   score=91  senior=1y reg=09:10
+
+SQL201 (3 seats)
+  ENROLLED:
+     Karthik  SQL201  score=67  senior=5y reg=10:10
+     Nila     SQL201  score=95  senior=5y reg=10:15
+     Asha     SQL201  score=88  senior=3y reg=09:55
+  WAITLIST (promotion order):
+    1. Arjun    SQL201  score=85  senior=2y reg=09:50
+    2. Divya    SQL201  score=82  senior=2y reg=10:00
+    3. Meena    SQL201  score=91  senior=1y reg=10:05
+
+-- Cancellations --
+  Ravi cancels PY101 -> promoted: Farah (seniority 3y, reg 09:40)
+  Nila cancels SQL201 -> promoted: Arjun (seniority 2y, reg 09:50)
+
+========================================================================
+TASK 3 - Roster sorted by course, score (high first), name
+========================================================================
+   Nila     PY101   score=95  senior=5y reg=09:35
+   Asha     PY101   score=88  senior=3y reg=09:00
+   Farah    PY101   score=79  senior=3y reg=09:40
+   Karthik  PY101   score=67  senior=5y reg=09:15
+   Asha     SQL201  score=88  senior=3y reg=09:55
+   Arjun    SQL201  score=85  senior=2y reg=09:50
+   Karthik  SQL201  score=67  senior=5y reg=10:10
+
+key function == total_ordering class: True
+key function == cmp_to_key comparator: True
+Nila < Asha: True | <=: True | >: False | >=: False
+
+========================================================================
+TASK 4 - Generator: lazily yield learners one batch at a time
+========================================================================
+Generator created. Nothing has run yet: <generator object learner_batches at 0x7fc806d27970>
+      [generator] preparing batch starting at index 0 ...
+   batch 1: ['Nila', 'Asha', 'Farah']
+      [generator] preparing batch starting at index 3 ...
+   batch 2: ['Karthik', 'Asha', 'Arjun']
+      [generator] preparing batch starting at index 6 ...
+   batch 3: ['Karthik']
+Exhausted -> StopIteration
+Memory idea: only one batch is built at a time, so this works for very large rosters.

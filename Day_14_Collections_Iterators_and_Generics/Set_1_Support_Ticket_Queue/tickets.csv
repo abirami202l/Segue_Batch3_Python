@@ -1,0 +1,31 @@
+number,user,summary,category,priority,created,resolved
+101,asha,Cannot log in to VPN,Network,3,2026-10-12 09:05,0
+102,ravi,Laptop battery drains fast,Hardware,2,2026-10-12 09:20,0
+103,meena,Email not syncing on phone,Email,2,2026-10-12 09:45,1
+104,karthik,Printer on floor 3 offline,Hardware,1,2026-10-12 10:00,0
+105,asha,cannot log in to vpn,Network,3,2026-10-12 10:10,0
+106,divya,Server room AC alarm,Facility,4,2026-10-12 10:15,0
+107,suresh,Software licence expired,Software,3,2026-10-12 10:30,1
+108,nila,Password reset request,Access,2,2026-10-12 10:35,1
+109,ravi,Laptop battery drains  fast,Hardware,2,2026-10-12 10:50,0
+110,farah,Cannot open shared drive,Access,3,2026-10-12 11:00,0
+111,meena,Teams audio crackling,Software,1,2026-10-12 11:05,0
+112,arjun,Production DB timeout,Software,4,2026-10-12 11:10,0
+113,divya,New joiner laptop setup,Hardware,2,2026-10-12 11:20,1
+114,karthik,Printer on floor 3 offline,Hardware,1,2026-10-12 11:40,0
+115,asha,Request second monitor,Hardware,1,2026-10-12 12:00,0
+116,suresh,VPN drops every 10 minutes,Network,3,2026-10-12 12:05,0
+117,nila,Wi-Fi weak in meeting room 2,Network,2,2026-10-12 12:15,0
+118,arjun,Production DB timeout,Software,4,2026-10-12 12:20,0
+119,ravi,Phishing email reported,Email,4,2026-10-12 12:30,1
+120,farah,Cannot open shared drive,Access,3,2026-10-12 12:45,0
+121,meena,Excel keeps crashing,Software,2,2026-10-12 13:00,0
+122,divya,Badge reader not working,Facility,3,2026-10-12 13:10,0
+123,karthik,Mouse double-click issue,Hardware,1,2026-10-12 13:20,1
+124,nila,Shared mailbox access,Email,2,2026-10-12 13:35,0
+125,asha,Blue screen on startup,Hardware,4,2026-10-12 13:40,0
+126,suresh,Backup job failed,Software,3,2026-10-12 14:00,0
+127,arjun,Install Python 3.12,Software,1,2026-10-12 14:10,1
+128,farah,Calendar invites missing,Email,2,2026-10-12 14:15,0
+129,ravi,Backup job failed,Software,3,2026-10-12 14:20,0
+130,meena,Teams audio crackling,Software,1,2026-10-12 14:30,0
