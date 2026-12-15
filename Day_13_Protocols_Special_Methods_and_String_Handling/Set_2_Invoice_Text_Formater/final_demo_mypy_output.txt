@@ -1,0 +1,3 @@
+final_demo.py:7: error: Cannot assign to final name "TAX_RATE"  [misc]
+final_demo.py:14: error: Cannot assign to final attribute "MAX_LINES"  [misc]
+Found 2 errors in 1 file (checked 1 source file)

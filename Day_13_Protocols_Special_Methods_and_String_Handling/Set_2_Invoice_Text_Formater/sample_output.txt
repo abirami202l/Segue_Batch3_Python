@@ -1,0 +1,68 @@
+
+==================================================================
+TASK 1 - Timing table: += vs ''.join() vs io.StringIO
+==================================================================
+1,000 line items (best of 7 runs x 20 loops)
+Method               Time (ms)    Relative to +=
+------------------------------------------------
+build_concat             1.436             1.00x
+build_join               1.093             1.31x
+build_stringio           1.154             1.24x
+
+100,000 line items (best of 3 runs x 1 loops)
+Method               Time (ms)    Relative to +=
+------------------------------------------------
+build_concat           113.740             1.00x
+build_join             126.890             0.90x
+build_stringio         115.584             0.98x
+
+Note: CPython often optimises `s += t` in place when the string has a single
+reference, so += can look as fast as join here. That is an implementation detail,
+not a language guarantee: on PyPy/Jython, or when another reference to the string
+exists, += copies the whole string each time (O(n^2)). join()/StringIO are the
+portable, predictable choice. Always measure on your own interpreter.
+
+==================================================================
+TASKS 2 & 3 - Sample invoice (f-strings, template, __str__)
+==================================================================
+                   TAX INVOICE  #INV-2026-0142                    
+------------------------------------------------------------------
+Invoice No : INV-2026-0142
+Customer   : Asha Rao Pvt Ltd
+Date       : 2026-10-14
+------------------------------------------------------------------
+SKU     Description               Qty   Unit Price         Amount
+------------------------------------------------------------------
+SKU0001 Mechanical keyboard         3  ₹  4,599.00  ₹   13,797.00
+SKU0002 27-inch monitor             2  ₹ 18,750.50  ₹   37,501.00
+SKU0003 USB-C docking station wi    1  ₹  9,999.99  ₹    9,999.99
+SKU0004 Laptop stand               10  ₹  1,250.00  ₹   12,500.00
+------------------------------------------------------------------
+Subtotal                                                ₹73,797.99
+GST @ 18%                                               ₹13,283.64
+TOTAL                                                   ₹87,081.63
+------------------------------------------------------------------
+
+
+==================================================================
+TASK 3 - Where __str__ and __repr__ are used
+==================================================================
+print(inv)      -> __str__  (see above)
+repr(inv)       -> Invoice(number='INV-2026-0142', customer='Asha Rao Pvt Ltd', date='2026-10-14', lines=<4 lines>)
+f'{inv.lines[0]}'   (f-string / format / str()) -> SKU0001 Mechanical keyboard         3  ₹  4,599.00  ₹   13,797.00
+f'{inv.lines[0]!r}' (explicit !r)                -> InvoiceLine(sku='SKU0001', description='Mechanical keyboard', qty=3, unit_price=Decimal('4599.00'))
+[inv.lines[0]]  (list display uses __repr__ of items) -> [InvoiceLine(sku='SKU0001', description='Mechanical keyboard', qty=3, unit_price=Decimal('4599.00'))]
+{'k': inv}      (dict display uses __repr__)          -> {'k': Invoice(number='INV-2026-0142', customer='Asha Rao Pvt Ltd', date='2026-10-14', lines=<4 lines>)}
+
+==================================================================
+TASK 4 - typing.Final
+==================================================================
+TAX_RATE = 0.18 (declared Final). Runtime does NOT stop reassignment;
+the type checker does. Run:  mypy final_demo.py   (see final_demo_mypy_output.txt)
+
+==================================================================
+TASK 5 - Protocol Printable with two unrelated classes
+==================================================================
+Receipt and Employee share no base class: (<class '__main__.Receipt'>, <class 'object'>) (<class '__main__.Employee'>, <class 'object'>)
+   Receipt from Chennai Mart: ₹1,234,567.50
+   Employee Asha Rao (Grade A2)

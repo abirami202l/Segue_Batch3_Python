@@ -1,0 +1,104 @@
+
+==============================================================
+TASK 1 - Customer with __eq__/__hash__/__repr__/__str__
+==============================================================
+Total records received : 7
+Unique customers (set) : 4
+Duplicates removed     : 3
+
+Surviving customers (str):
+   Asha Rao <asha.rao@example.com>
+   Karthik N <karthik@example.com>
+   Meena Iyer <meena@example.com>
+   Vikram Singh <vikram@example.com>
+
+repr of one record: Customer(name='Asha  Rao', email='  ASHA.RAO@example.com ', phone='98765 43210')
+
+asha == ASHA (differently typed)? True
+hash equal? True
+
+==============================================================
+TASK 2 - frozen dataclass vs NamedTuple
+==============================================================
+repr (dataclass) : CustomerDC(name='Asha', email='asha@example.com', phone='9876543210')
+repr (NamedTuple): CustomerNT(name='Asha', email='asha@example.com', phone='9876543210')
+Assigning to dataclass.name -> FrozenInstanceError: cannot assign to field 'name'
+Assigning to NamedTuple.name -> AttributeError: can't set attribute
+
+Default behaviour:
+  dataclass eq vs same data : True
+  dataclass hashable        : True
+  NamedTuple eq vs same data: True
+  NamedTuple == plain tuple : True (tuple semantics!)
+  dataclass == plain tuple  : False
+  NamedTuple unpacking      : Asha asha@example.com 9876543210
+  NamedTuple indexing nt[1] : asha@example.com
+  dataclass iterable?       : False
+
+Memory (sys.getsizeof, shallow, bytes):
+  frozen dataclass (dict-based): 48 + __dict__ 288
+  frozen dataclass (slots=True): 56
+  NamedTuple                   : 64
+  has __dict__? dc: True | slots dc: False | NamedTuple: False
+
+==============================================================
+TASK 3 - String cleaning, immutability, interning
+==============================================================
+raw name          : '   asHA   kumari   RAO  '
+strip()           : 'asHA   kumari   RAO'
+clean_whitespace  : 'asHA kumari RAO'
+normalise_case    : 'asha   kumari   rao'
+normalise_email   : 'asha.rao@example.com'
+split_full_name   : ('Asha', 'Kumari', 'Rao')
+split_full_name   : ('Vikram', '', 'Singh')
+mask_phone        : ********3210
+
+-- String immutability --
+s.strip() returns a NEW object; original unchanged: '  hello  ' -> 'hello'
+id(s) unchanged after strip()?  True | id(t) == id(s)? False
+Item assignment -> TypeError: 'str' object does not support item assignment
+u = s; u += '!'  -> s is still '  hello  ' and u is '  hello  !' | same id? False
+
+-- Interning with id() --
+a = 'customer'; b = 'customer'  -> a is b: True (compile-time identifier-like literals are interned)
+'hello world' literals           -> c is d: True (same code object constants are shared)
+e = ''.join(['cust','omer'])     -> e == a: True | e is a: False (built at runtime = new object)
+f = sys.intern(e)                -> f is a: True (intern returns the canonical object)
+ids: 139918361518384 139918361518384 139918359102512 139918361518384
+Rule: use == for value comparison; `is` only for None/singletons.
+
+==============================================================
+TASK 4 - typing.Protocol: Notifier
+==============================================================
+Subclass of Notifier?  EmailNotifier: False | SmsNotifier: False
+isinstance(EmailNotifier(), Notifier): True
+isinstance(NotANotifier(), Notifier) : False
+
+Using them polymorphically:
+   [EMAIL -> 9876543210] Your account has been updated.
+   [SMS   -> ******3210] Your account has been updated.
+   [PIGEON -> 9876543210] Your account has been updated.
+
+==============================================================
+TASK 5 - @classmethod from_csv_line and @staticmethod validator
+==============================================================
+  OK   'Asha Rao, asha.rao@example.com, 9876543210'     -> Customer(name='Asha Rao', email='asha.rao@example.com', phone='9876543210')
+  OK   'Vikram Singh,VIKRAM@example.com'                -> Customer(name='Vikram Singh', email='VIKRAM@example.com', phone='')
+  FAIL 'Bad Row, not-an-email, 123'                     -> ValueError: Invalid email: 'not-an-email'
+  FAIL 'OnlyName'                                       -> ValueError: Expected at least name,email: 'OnlyName'
+
+Customer.is_valid_email('a@b.co') : True
+Customer.is_valid_email('a@b')    : False
+
+==============================================================
+END-TO-END: CSV lines from 3 channels -> de-duplicated master
+==============================================================
+  duplicate from call: asha.rao@example.com     (first seen via web)
+  duplicate from app : asha.rao@example.com     (first seen via web)
+  duplicate from app : vikram@example.com       (first seen via web)
+
+Master list size: 4
+  asha.rao@example.com     first seen via web
+  vikram@example.com       first seen via web
+  meena@example.com        first seen via call
+  karthik@example.com      first seen via app

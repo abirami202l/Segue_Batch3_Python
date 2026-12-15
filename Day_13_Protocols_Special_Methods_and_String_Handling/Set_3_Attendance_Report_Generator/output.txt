@@ -1,0 +1,64 @@
+
+================================================================
+TASK 1 - Learner / Course as dictionary keys
+================================================================
+asha1 == asha2 : True | hash equal: True
+asha1 == ravi  : False
+py == py_dup   : True
+
+Dict keyed by Learner (asha2 finds asha1's entry):
+  Asha (L101)      -> ['PY101 - Python Foundations', 'SQL201 - SQL Basics']
+  Ravi (L102)      -> []
+len(enrolment) = 2 (2, not 3)
+Dict keyed by Course (py_dup updates py's entry): {'PY101 - Python Foundations': 35}
+
+================================================================
+TASK 3 - Parse and validate lines
+================================================================
+Parsed OK: 10   Malformed: 5
+
+Malformed line report:
+  line 10: 'L10|Karan|2024-03-01|P'         -> bad learner id 'L10' (expected like L101)
+  line 11: 'L104|Divya|2024-13-01|P'        -> bad date '2024-13-01' (expected YYYY-MM-DD)
+  line 12: 'L105|Suresh|2024-03-01'         -> expected 4 fields separated by '|', got 3
+  line 13: 'L106|Nila|2024-03-01|X'         -> bad status 'X' (expected P or A)
+  line 14: 'L107||2024-03-01|P'             -> bad name '' (letters only, non-empty)
+
+================================================================
+TASK 2 - Attendance report (center / ljust / rjust / format)
+================================================================
+========================================================
+               TRAINING ATTENDANCE REPORT               
+            Python Track - Batch Segue 2026             
+========================================================
+ID      Learner           Present   Total   Attend %
+--------------------------------------------------------
+L101    Asha                    2       3      66.7%
+L102    Ravi                    2       3      66.7%
+L103    Meena                   2       3      66.7%
+L108    Farah                   1       1     100.0%
+--------------------------------------------------------
+OVERALL                         7      10      70.0%
+========================================================
+
+================================================================
+TASK 4 - @dataclass(frozen=True) AttendanceRecord
+================================================================
+record        : AttendanceRecord(learner_id='L101', name='Asha', day=datetime.date(2024, 3, 1), status='P')
+rec.status = 'A'  -> FrozenInstanceError: cannot assign to field 'status'
+del rec.name      -> FrozenInstanceError: cannot delete field 'name'
+hashable      : True | usable in a set: True
+unchanged     : AttendanceRecord(learner_id='L101', name='Asha', day=datetime.date(2024, 3, 1), status='P')
+
+================================================================
+TASK 5 - staticmethod validator and classmethod from_dict
+================================================================
+  Learner.is_valid_id('L101' ) -> True
+  Learner.is_valid_id('l205' ) -> True
+  Learner.is_valid_id('101'  ) -> False
+  Learner.is_valid_id('LX12' ) -> False
+  Learner.is_valid_id('L1'   ) -> False
+
+  from_dict -> Learner(learner_id='L110', name='Nila')
+  from_dict -> ValueError: Invalid learner id: 'bad'
+  from_dict -> ValueError: Missing key 'id' in {'name': 'NoId'}
